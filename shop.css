@@ -1,0 +1,286 @@
+@import url('https://fonts.googleapis.com/css2?family=Fira+Sans+Condensed:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&family=Story+Script&display=swap');
+
+body {
+    background-color: #fff;
+  color: black;
+}
+
+main {
+    /* đẩy nội dung xuống để không bị header che */
+    padding-top: var(--header-h);
+}
+
+.box { height: 1200px; background: linear-gradient(#fff,#eee); }
+
+:root { --header-h: 64px; }
+
+header {
+    height: var(--header-h);
+    background-color: #d29750;
+    position: fixed;
+    display: flex;
+    align-items: center;
+    width: 100%;
+    top: 0;
+    left: 0;
+    z-index: 1000;
+    padding: 0 16px;
+}
+
+.nav{
+    position: relative;
+    z-index: var(--header-fixed);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.nav-logo .h1{
+    color: black;
+}
+
+a{
+    color: black;
+    font-family: 'Segoe UI', Tahoma, Verdana, sans-serif;
+    text-decoration: none;
+    
+}
+
+a:hover{
+    color: azure;
+}
+
+li{
+    list-style: none;
+}
+
+.nav-container {
+    display: flex;
+  justify-content: space-between;
+  align-items: center;
+
+  padding-left: 20px;
+  padding-top: 24px;
+  padding-right: 20px;
+  padding-bottom: 24px;
+}
+
+.nav-list{
+    display: flex;
+    justify-content: space-between;
+}
+.nav-item{
+    padding-left: 30px;
+  padding-top: 24px;
+  padding-right: 30px;
+  padding-bottom: 24px;
+
+  font-size: larger;
+}
+
+.carousel-slide{
+    scale: 50%;
+}
+
+.carousel-inner{
+    scale: 50%;
+}
+
+.carousel-item active{
+    scale: 50%;
+}
+/* Thiết lập chiều rộng/cao cho logo */
+.logo-img {
+    /* Đặt chiều rộng mong muốn (ví dụ: 100px) */
+    width: 150px; 
+    
+    /* Chiều cao sẽ tự điều chỉnh để giữ tỷ lệ (aspect ratio) */
+    height: auto; 
+    
+    /* Đảm bảo logo nằm gọn trong header nếu header có chiều cao cố định */
+    display: block;
+
+    padding-right: 70px;
+}
+
+/* Tùy chọn: Điều chỉnh chiều cao của header/nav-container nếu logo vẫn bị cắt */
+.header {
+    /* Ví dụ: Đặt chiều cao tối thiểu để chứa logo 100px và thêm padding */
+    min-height: 80px; 
+}
+
+.nav-container {
+    /* Đảm bảo căn chỉnh logo ở giữa chiều cao của nav-container */
+    display: flex;
+    align-items: center; /* Căn giữa theo chiều dọc */
+}
+
+footer {
+    background-color: #222;
+    color: #fff;
+    text-align: center;
+    padding: 20px 0;
+    font-size: 14px;
+}
+
+
+/* === RESET === */
+/* * {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+} */
+/* body {
+    font-family: 'Poppins', sans-serif;
+    color: #333;
+    line-height: 1.6;
+} */
+
+/* === HEADER === */
+/* header {
+    background: #222;
+    padding: 15px 0;
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+}
+header .container {
+    width: 90%;
+    max-width: 1200px;
+    margin: auto;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+.logo {
+    color: #fff;
+    font-size: 24px;
+    font-weight: 600;
+}
+.logo span {
+    color: #00b4d8;
+}
+.nav-links {
+    list-style: none;
+    display: flex;
+    gap: 20px;
+}
+.nav-links a {
+    color: #fff;
+    text-decoration: none;
+    transition: color 0.3s;
+}
+.nav-links a:hover {
+    color: #00b4d8;
+} */
+
+/* === HERO === */
+/* .hero {
+    background: linear-gradient(to right, #00b4d8, #0077b6);
+    color: #fff;
+    text-align: center;
+    padding: 100px 20px;
+}
+.hero h2 span {
+    color: #fff;
+    font-weight: 600;
+}
+.hero .btn {
+    display: inline-block;
+    margin-top: 20px;
+    background: #fff;
+    color: #0077b6;
+    padding: 10px 25px;
+    border-radius: 30px;
+    text-decoration: none;
+    font-weight: 600;
+    transition: 0.3s;
+}
+.hero .btn:hover {
+    background: #0077b6;
+    color: #fff;
+} */
+
+/* === SECTION === */
+/* .section {
+    padding: 80px 20px;
+}
+.container {
+    width: 90%;
+    max-width: 1100px;
+    margin: auto;
+}
+.section h2 {
+    text-align: center;
+    margin-bottom: 40px;
+    font-size: 28px;
+}
+.bg-light {
+    background: #f8f9fa;
+}
+
+/* === SKILLS === */
+/* .skills-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+    gap: 20px;
+    text-align: center;
+}
+.skill-card {
+    background: #00b4d8;
+    color: #fff;
+    padding: 20px;
+    border-radius: 12px;
+    font-weight: 600;
+} */
+
+/* === PROJECTS === */
+/* .project-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 20px;
+}
+.project-card {
+    background: #fff;
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+    transition: transform 0.3s;
+}
+.project-card:hover {
+    transform: translateY(-5px);
+}
+.project-card img {
+    width: 100%;
+    display: block;
+}
+.project-card h3 {
+    padding: 15px;
+    font-size: 20px;
+    color: #0077b6;
+}
+.project-card p {
+    padding: 0 15px 20px;
+}
+
+/* === CONTACT === */
+/* #contact p {
+    text-align: center;
+    margin-bottom: 10px;
+}
+#contact a {
+    color: #0077b6;
+    text-decoration: none;
+}
+#contact a:hover {
+    text-decoration: underline;
+} */
+
+/* === FOOTER === */
+/* footer {
+    background: #222;
+    color: #fff;
+    text-align: center;
+    padding: 20px 0;
+    font-size: 14px;
+} */
