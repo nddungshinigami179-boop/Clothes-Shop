@@ -83,7 +83,7 @@ header {
 }
 
 .hero2 {
-    background: #f0f0f0 url('bg.jpg') no-repeat center fixed;
+    background: #f0f0f0 url('bg2.jpg') no-repeat center fixed;
     background-size: cover;
     background-attachment: scroll;
     color: black;
@@ -427,4 +427,5 @@ h1 {
     align-items: center;
     padding: 0 20px;
     height: 100%;
+
 }
