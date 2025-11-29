@@ -1,286 +1,430 @@
 @import url('https://fonts.googleapis.com/css2?family=Fira+Sans+Condensed:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&family=Story+Script&display=swap');
 
+/* === RESET === */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
 body {
-    background-color: #fff;
-  color: black;
+    color: black;
+    font-family: 'Segoe UI', Tahoma, Verdana, sans-serif;
 }
 
-main {
-    /* đẩy nội dung xuống để không bị header che */
-    padding-top: var(--header-h);
+:root { 
+    --header-h: 64px; 
 }
 
-.box { height: 1200px; background: linear-gradient(#fff,#eee); }
-
-:root { --header-h: 64px; }
-
+/* === HEADER === */
 header {
     height: var(--header-h);
     background-color: #d29750;
     position: fixed;
-    display: flex;
-    align-items: center;
     width: 100%;
     top: 0;
     left: 0;
     z-index: 1000;
-    padding: 0 16px;
 }
 
-.nav{
-    position: relative;
-    z-index: var(--header-fixed);
+.nav-container {
     display: flex;
     justify-content: space-between;
     align-items: center;
+    padding: 0 20px;
+    height: 100%;
 }
 
-.nav-logo .h1{
+.nav-logo {
+    display: flex;
+    align-items: center;
+}
+
+.logo-img {
+    width: 120px;
+    height: auto;
+    display: block;
+}
+
+.nav-menu {
+    flex: 1;
+    margin-left: 40px;
+}
+
+.nav-list {
+    display: flex;
+    list-style: none;
+    gap: 30px;
+}
+
+.nav-item {
+    font-size: 16px;
+}
+
+.nav-links {
     color: black;
+    text-decoration: none;
+    font-weight: 500;
+    transition: color 0.3s ease;
 }
 
-a{
+.nav-links:hover {
+    color: #ffffff;
+}
+
+/* === HERO === */
+.hero {
+    background: #f0f0f0 url('bg.jpg') no-repeat center fixed;
+    background-size: cover;
+    background-attachment: scroll;
     color: black;
     font-family: 'Segoe UI', Tahoma, Verdana, sans-serif;
-    text-decoration: none;
-    
+    padding-bottom: 1000px;
 }
 
-a:hover{
-    color: azure;
+.hero2 {
+    background: #f0f0f0 url('bg.jpg') no-repeat center fixed;
+    background-size: cover;
+    background-attachment: scroll;
+    color: black;
+    font-family: 'Segoe UI', Tahoma, Verdana, sans-serif;
+    padding-bottom: 1000px;
 }
 
-li{
-    list-style: none;
+
+/* === MAIN CONTENT === */
+main {
+    padding-top: var(--header-h);
+    min-height: calc(100vh - var(--header-h) - 80px);
 }
 
-.nav-container {
-    display: flex;
-  justify-content: space-between;
-  align-items: center;
-
-  padding-left: 20px;
-  padding-top: 24px;
-  padding-right: 20px;
-  padding-bottom: 24px;
+/* === NEW PRODUCTS SECTION === */
+.new {
+    padding: 60px 20px;
+    max-width: 1200px;
+    margin: 0 auto;
 }
 
-.nav-list{
-    display: flex;
-    justify-content: space-between;
-}
-.nav-item{
-    padding-left: 30px;
-  padding-top: 24px;
-  padding-right: 30px;
-  padding-bottom: 24px;
-
-  font-size: larger;
+.new-title {
+    text-align: center;
+    margin-bottom: 40px;
 }
 
-.carousel-slide{
-    scale: 50%;
+.new-title h2 {
+    font-size: 32px;
+    font-weight: 700;
+    color: black;   
+    letter-spacing: 2px;
 }
 
-.carousel-inner{
-    scale: 50%;
+.new-product-list {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 20px;
 }
 
-.carousel-item active{
-    scale: 50%;
-}
-/* Thiết lập chiều rộng/cao cho logo */
-.logo-img {
-    /* Đặt chiều rộng mong muốn (ví dụ: 100px) */
-    width: 150px; 
-    
-    /* Chiều cao sẽ tự điều chỉnh để giữ tỷ lệ (aspect ratio) */
-    height: auto; 
-    
-    /* Đảm bảo logo nằm gọn trong header nếu header có chiều cao cố định */
-    display: block;
-
-    padding-right: 70px;
+.new-product-item {
+    background: linear-gradient(135deg, #f5f5f5, #e8e8e8);
+    border-radius: 8px;
+    padding: 150px 20px;
+    text-align: center;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    cursor: pointer;
 }
 
-/* Tùy chọn: Điều chỉnh chiều cao của header/nav-container nếu logo vẫn bị cắt */
-.header {
-    /* Ví dụ: Đặt chiều cao tối thiểu để chứa logo 100px và thêm padding */
-    min-height: 80px; 
+.new-product-item:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 16px rgba(0, 0, 0, 0.15);
 }
 
-.nav-container {
-    /* Đảm bảo căn chỉnh logo ở giữa chiều cao của nav-container */
-    display: flex;
-    align-items: center; /* Căn giữa theo chiều dọc */
+/* === T-SHIRT SECTION === */
+.tshirt {
+    padding: 60px 20px;
+    max-width: 1200px;
+    margin: 0 auto;
 }
 
+.tshirt-title {
+    text-align: center;
+    margin-bottom: 40px;
+}
+
+.tshirt-title h2 {
+    font-size: 32px;
+    font-weight: 700;
+    color: #333;
+    letter-spacing: 2px;
+}
+
+.tshirt-list {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 20px;
+}
+
+.tshirt-item {
+    background: linear-gradient(135deg, #f5f5f5, #e8e8e8);
+    border-radius: 8px;
+    padding: 150px 20px;
+    text-align: center;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    cursor: pointer;
+}
+
+.tshirt-item:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 16px rgba(0, 0, 0, 0.15);
+}
+
+.tshirt-png{
+    width: 100%;
+}
+
+/* === SHIRT SECTION === */
+.shirt {
+    padding: 60px 20px;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+.shirt-title {
+    text-align: center;
+    margin-bottom: 40px;
+}
+
+.shirt-title h2 {
+    font-size: 32px;
+    font-weight: 700;
+    color: #333;
+    letter-spacing: 2px;
+}
+
+.shirt-list {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 20px;
+}
+
+.shirt-item {
+    background: linear-gradient(135deg, #f5f5f5, #e8e8e8);
+    border-radius: 8px;
+    padding: 150px 20px;
+    text-align: center;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    cursor: pointer;
+}
+
+.shirt-item:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 16px rgba(0, 0, 0, 0.15);
+}
+
+.shirt-png{
+    width: 100%;
+}
+
+/* === OUTERWEARS SECTION === */
+.outer {
+    padding: 60px 20px;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+.outer-title {
+    text-align: center;
+    margin-bottom: 40px;
+}
+
+.outer-title h2 {
+    font-size: 32px;
+    font-weight: 700;
+    color: #333;
+    letter-spacing: 2px;
+}
+
+.outer-list {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 20px;
+}
+
+.outer-item {
+    background: linear-gradient(135deg, #f5f5f5, #e8e8e8);
+    border-radius: 8px;
+    padding: 150px 20px;
+    text-align: center;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    cursor: pointer;
+}
+
+.outer-item:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 16px rgba(0, 0, 0, 0.15);
+}
+
+.outer-png{
+    width: 100%;
+}
+
+/* === SHORTS SECTION === */
+.shorts {
+    padding: 60px 20px;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+.shorts-title {
+    text-align: center;
+    margin-bottom: 40px;
+}
+
+.shorts-title h2 {
+    font-size: 32px;
+    font-weight: 700;
+    color: #333;
+    letter-spacing: 2px;
+}
+
+.shorts-list {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 20px;
+}
+
+.shorts-item {
+    background: linear-gradient(135deg, #f5f5f5, #e8e8e8);
+    border-radius: 8px;
+    padding: 150px 20px;
+    text-align: center;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    cursor: pointer;
+}
+
+.shorts-item:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 16px rgba(0, 0, 0, 0.15);
+}
+
+.shorts-png{
+    width: 100%;
+}
+
+/* === PANTS SECTION === */
+.pants {
+    padding: 60px 20px;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+.pants-title {
+    text-align: center;
+    margin-bottom: 40px;
+}
+
+.pants-title h2 {
+    font-size: 32px;
+    font-weight: 700;
+    color: #333;
+    letter-spacing: 2px;
+}
+
+.pants-list {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 20px;
+}
+
+.pants-item {
+    background: linear-gradient(135deg, #f5f5f5, #e8e8e8);
+    border-radius: 8px;
+    padding: 150px 20px;
+    text-align: center;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    cursor: pointer;
+}
+
+.pants-item:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 16px rgba(0, 0, 0, 0.15);
+}
+
+.pants-png{
+    width: 100%;
+}
+
+/* === ACCESSORIES SECTION === */
+.as {
+    padding: 60px 20px;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+.as-title {
+    text-align: center;
+    margin-bottom: 40px;
+}
+
+.as-title h2 {
+    font-size: 32px;
+    font-weight: 700;
+    color: #333;
+    letter-spacing: 2px;
+}
+
+.as-list {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 20px;
+}
+
+.as-item {
+    background: linear-gradient(135deg, #f5f5f5, #e8e8e8);
+    border-radius: 8px;
+    padding: 150px 20px;
+    text-align: center;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    cursor: pointer;
+}
+
+.as-item:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 16px rgba(0, 0, 0, 0.15);
+}
+
+.as-png{
+    width: 100%;
+}
+
+/* === FOOTER === */
 footer {
     background-color: #222;
     color: #fff;
     text-align: center;
     padding: 20px 0;
     font-size: 14px;
+    margin-top: 40px;
 }
 
 
-/* === RESET === */
-/* * {
-    margin: 0;
-    padding: 0;
-    box-sizing: border-box;
-} */
-/* body {
-    font-family: 'Poppins', sans-serif;
+/* === SECONDARYHEADER === */
+h1 {
+    font-size: 50px;
+    font-weight: 700;
     color: #333;
-    line-height: 1.6;
-} */
-
-/* === HEADER === */
-/* header {
-    background: #222;
-    padding: 15px 0;
-    position: sticky;
-    top: 0;
-    z-index: 1000;
+    letter-spacing: 2px;
 }
-header .container {
-    width: 90%;
-    max-width: 1200px;
-    margin: auto;
+
+.secheader{
     display: flex;
-    justify-content: space-between;
+    justify-content: center;
     align-items: center;
+    padding: 0 20px;
+    height: 100%;
 }
-.logo {
-    color: #fff;
-    font-size: 24px;
-    font-weight: 600;
-}
-.logo span {
-    color: #00b4d8;
-}
-.nav-links {
-    list-style: none;
-    display: flex;
-    gap: 20px;
-}
-.nav-links a {
-    color: #fff;
-    text-decoration: none;
-    transition: color 0.3s;
-}
-.nav-links a:hover {
-    color: #00b4d8;
-} */
-
-/* === HERO === */
-/* .hero {
-    background: linear-gradient(to right, #00b4d8, #0077b6);
-    color: #fff;
-    text-align: center;
-    padding: 100px 20px;
-}
-.hero h2 span {
-    color: #fff;
-    font-weight: 600;
-}
-.hero .btn {
-    display: inline-block;
-    margin-top: 20px;
-    background: #fff;
-    color: #0077b6;
-    padding: 10px 25px;
-    border-radius: 30px;
-    text-decoration: none;
-    font-weight: 600;
-    transition: 0.3s;
-}
-.hero .btn:hover {
-    background: #0077b6;
-    color: #fff;
-} */
-
-/* === SECTION === */
-/* .section {
-    padding: 80px 20px;
-}
-.container {
-    width: 90%;
-    max-width: 1100px;
-    margin: auto;
-}
-.section h2 {
-    text-align: center;
-    margin-bottom: 40px;
-    font-size: 28px;
-}
-.bg-light {
-    background: #f8f9fa;
-}
-
-/* === SKILLS === */
-/* .skills-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
-    gap: 20px;
-    text-align: center;
-}
-.skill-card {
-    background: #00b4d8;
-    color: #fff;
-    padding: 20px;
-    border-radius: 12px;
-    font-weight: 600;
-} */
-
-/* === PROJECTS === */
-/* .project-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
-    gap: 20px;
-}
-.project-card {
-    background: #fff;
-    border-radius: 12px;
-    overflow: hidden;
-    box-shadow: 0 4px 8px rgba(0,0,0,0.1);
-    transition: transform 0.3s;
-}
-.project-card:hover {
-    transform: translateY(-5px);
-}
-.project-card img {
-    width: 100%;
-    display: block;
-}
-.project-card h3 {
-    padding: 15px;
-    font-size: 20px;
-    color: #0077b6;
-}
-.project-card p {
-    padding: 0 15px 20px;
-}
-
-/* === CONTACT === */
-/* #contact p {
-    text-align: center;
-    margin-bottom: 10px;
-}
-#contact a {
-    color: #0077b6;
-    text-decoration: none;
-}
-#contact a:hover {
-    text-decoration: underline;
-} */
-
-/* === FOOTER === */
-/* footer {
-    background: #222;
-    color: #fff;
-    text-align: center;
-    padding: 20px 0;
-    font-size: 14px;
-} */
